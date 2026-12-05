@@ -1,0 +1,4 @@
+const menu=document.querySelector('#menu'),nav=document.querySelector('#navlinks');menu.addEventListener('click',()=>{const open=nav.classList.toggle('open');menu.setAttribute('aria-expanded',String(open))});nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{nav.classList.remove('open');menu.setAttribute('aria-expanded','false')}));document.querySelector('#year').textContent=new Date().getFullYear();
+const grid=document.querySelector('#gallery-grid'),dialog=document.querySelector('#lightbox'),large=document.querySelector('#large');
+grid.querySelectorAll('.gallery-photo').forEach(b=>b.addEventListener('click',()=>{const img=b.querySelector('img');large.src=img.src;large.alt=img.alt;dialog.showModal()}));
+document.querySelector('#close').addEventListener('click',()=>dialog.close());dialog.addEventListener('click',e=>{if(e.target===dialog)dialog.close()});
