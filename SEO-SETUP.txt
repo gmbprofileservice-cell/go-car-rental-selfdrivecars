@@ -1,12 +1,12 @@
-GO CAR RENTAL — STATIC SITE
-1. Preview by opening index.html in your browser.
-2. All images are hosted with the website in images/. Four generated sample car photographs are included as WebP files. Replace these with approved actual car photos as needed. Use model names on number plates, not actual registrations. Update alt attributes and remove the sample-image note only when actual inventory is confirmed.
-3. Copy original photos into gallery/ (not images/). Every new build automatically replaces the sample gallery with all supported photos. No code changes. Remove photos from gallery/ to remove them at the next build.
-4. Deploy source via Vercel with build command npm run build and output directory dist (configured in vercel.json). For repeat updates use the same project and GitHub repository. If using direct static upload instead, run npm run build locally and upload dist. Commercial site requires an eligible commercial Vercel plan. Opening source index.html only shows sample photos; open dist/index.html after a build for updated preview.
-5. Once the permanent production URL is known, add <link rel="canonical" href="https://YOUR-FINAL-DOMAIN/"> and <meta property="og:url" content="https://YOUR-FINAL-DOMAIN/"> in index.html head. Add the URL to JSON-LD as url. Do not use a preview URL.
-6. Create sitemap.xml with this exact content (replace YOUR-FINAL-DOMAIN):
-<?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>https://YOUR-FINAL-DOMAIN/</loc></url></urlset>
-7. Replace the commented sitemap line in robots.txt with Sitemap: https://YOUR-FINAL-DOMAIN/sitemap.xml and redeploy.
-8. Add the production URL as URL-prefix property in Google Search Console. Paste the supplied HTML verification meta tag into index.html head and redeploy. Verify, submit sitemap.xml and request indexing. No ranking or indexing guarantee.
-9. Add Google Analytics or GTM only when IDs are supplied. Use an approved social share image and add og:image with its absolute production URL.
+SEO SETTINGS - Go Car Rental
+
+Edit seo-config.json in GitHub using the pencil icon. Keep JSON quotes and commas.
+siteUrl: final HTTPS homepage URL, with trailing slash.
+googleVerification: only the content value from Google's HTML tag.
+title: homepage title.
+description: homepage meta description.
+socialImage: local path to social sharing image.
+Commit changes to production branch. Vercel runs npm run build and generates dist/index.html, dist/sitemap.xml and dist/robots.txt.
+Do not edit dist files. Existing gallery folder and images remain unchanged.
+For first upgrade upload ONLY build.cjs and seo-config.json to the existing repository root. This preserves your uploaded photos.
+After deployment verify in Google Search Console, submit sitemap.xml and request indexing.
